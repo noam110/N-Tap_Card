@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>N TAP CARD — כרטיס NFC יוקרתי</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- AOS for scroll reveal -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+<!-- Google font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#070708;
+  --panel:#0f1113;
+  --silver:#cfcfd6;
+  --muted:#9ea3b8;
+  --accent:#9da4ff;
+  --cta:#6f77ff;
+  --white:#ffffff;
+  --priceColor:#ffffff;
+}
+*{box-sizing:border-box}
+body{
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo-mark">
+        <img src="logo.png" alt="N TAP CARD Logo" style="width:100%;border-radius:12px;">
+      </div>
+      <div>
+        <div class="brand-title">N TAP CARD</div>
+        <div class="brand-sub">Tap • Connect • Impress</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero text-center py-5">
+    <img src="card.jpg" alt="NFC Business Card" style="max-width:400px;width:90%;border-radius:20px;box-shadow:0 0 30px rgba(255,255,255,0.1);">
+    <h1 class="mt-4 fw-bold text-white">הכרטיס שמרשים במגע אחד</h1>
+    <p class="text-muted">התחברו עם סטייל. כרטיס NFC יוקרתי בעיצוב ייחודי בשחור-כסף.</p>
+    <a href="#buy" class="btn btn-light mt-3 px-5 py-2 fw-bold">הזמן עכשיו — 45₪ בלבד</a>
+  </section>
+
+  margin:0;
+  background:
+    radial-gradient(1000px 300px at 10% 10%, rgba(157,164,255,0.03), transparent 8%),
+    radial-gradient(800px 250px at 90% 90%, rgba(111,119,255,0.02), transparent 10%),
+    var(--bg);
+  color:var(--silver);
+  font-family:Inter,system-ui,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+  scroll-behavior:smooth;
+}
+
+/* topbar */
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo-mark{width:60px;height:60px;border-radius:12px;background:linear-gradient(135deg,#0a0b0d,#1a1b1e);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.03)}
+.logo-mark strong{color:var(--white);font-size:26px}
+.brand-title{font-weight:900;color:var(--silver);font-size:14px}
+.brand-sub{font-size:12px;color:var(--muted)}
+
+/* hero */
+.container-wide{max-width:1200px;margin:0 auto;padding:18px}
+.hero{max-width:1200px;margin:28px auto;padding:36px;border-radius:16px;display:grid;grid-template-columns:1fr 480px;gap:26px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));border:1px solid rgba(255,255,255,0.02);box-shadow:0 30px 70px rgba(0,0,0,0.6)}
+.hero-left h1{font-size:40px;margin:0;color:var(--white);line-height:1}
+.hero-left p{color:var(--muted);margin-top:12px;font-size:17px}
+.cta-row{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.btn-main{background:linear-gradient(90deg,var(--accent),var(--cta));color:#051; border:none;padding:12px 18px;border-radius:12px;font-weight:900;box-shadow:0 12px 40px rgba(111,119,255,0.12)}
+.btn-ghost{background:transparent;color:var(--silver);border:1px solid rgba(255,255,255,0.04);padding:10px 14px;border-radius:10px;font-weight:700}
+
+/* product card */
+.product-card{background:linear-gradient(180deg,#0e1014,#0b0d10);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+.product-card img{width:100%;height:320px;object-fit:cover;border-radius:12px;display:block;transition:transform .6s ease}
+.product-card img:hover{transform:scale(1.02) rotate(-1deg)}
+
+/* sections */
+.section{max-width:1100px;margin:44px auto;padding:0 18px}
+.card-block{background:linear-gradient(180deg,#0f1114,#0b0d10);border-radius:12px;padding:20px;border:1px solid rgba(255,255,255,0.02);color:var(--silver)}
+.section h2{color:var(--white);font-size:24px;margin-bottom:12px;text-align:center}
+
+/* grid & benefits */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.benefit{background:linear-gradient(180deg,#0d0f11,#0b0d10);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);text-align:center;transition:transform .25s,box-shadow .25s}
+.benefit h5{color:var(--accent);margin-bottom:8px}
+.benefit p{color:var(--muted);font-size:14px}
+
+/* testimonials */
+.test-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.test-card{background:linear-gradient(180deg,#111214,#0b0d10);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);font-style:italic;color:#d6d9ee}
+
+/* contact */
+.contact-grid{display:flex;gap:18px;flex-wrap:wrap}
+.contact-form{flex:1;min-width:320px;background:linear-gradient(180deg,#0e1014,#0a0c0e);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+.contact-form input,.contact-form textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:var(--silver);margin-bottom:10px}
+
+/* purchase area */
+.purchase-wrap{max-width:980px;margin:40px auto;padding:18px;border-radius:12px;background:linear-gradient(180deg,#0e1012,#08090a);border:1px solid rgba(255,255,255,0.02);display:flex;gap:18px;flex-wrap:wrap}
+.purchase-left{flex:1;min-width:280px}
+.purchase-right{width:360px;background:linear-gradient(180deg,#0d0f11,#060708);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+.select,.addr{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:var(--silver)}
+
+/* price */
+.total-line{display:flex;justify-content:space-between;align-items:center;padding:12px 8px;border-radius:10px;background:linear-gradient(90deg,#0f1113,#0b0d10);border:1px solid rgba(255,255,255,0.02)}
+.total-line .label{color:var(--muted)} .total-line .value{font-weight:900;color:var(--priceColor);font-size:20px}
+
+/* footer */
+.footer{padding:22px;text-align:center;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02);margin-top:28px}
+
+/* small screens */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;gap:18px;padding:18px}
+  .grid-3{grid-template-columns:1fr}
+  .test-row{grid-template-columns:1fr}
+  .purchase-right{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar container-wide">
+  <div class="brand">
+    <div class="logo-mark" aria-hidden="true"><strong>N</strong></div>
+    <div>
+      <div class="brand-title">N TAP CARD</div>
+      <div class="brand-sub">Tap. Connect. Impress.</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:12px;align-items:center">
+    <a class="btn-ghost" href="#details">פרטים</a>
+    <a class="btn-ghost" href="#how">איך זה עובד</a>
+    <a class="btn-ghost" href="#purchase">קנה עכשיו</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" data-aos="fade-up">
+  <div class="hero-left" data-aos="fade-right">
+    <h1>N TAP CARD — הכרטיס החכם בעיצוב שחור-כסף</h1>
+    <p>כרטיס NFC שנועד לפשט תשלומים ושיתוף פרופילים. מעוצב יוקרתית, חזק וקל לשימוש — מצמידים ומתחברים. מושלם לאירועים, מפגשים עבודה ויצירת רושם מקצועי.</p>
+
+    <div class="cta-row">
+      <button class="btn-main" onclick="document.getElementById('purchase').scrollIntoView({behavior:'smooth'})">קנה עכשיו</button>
+      <a class="btn-ghost" href="#details">לפרטים מלאים</a>
+    </div>
+
+    <div style="margin-top:12px;color:var(--muted)"><strong>Drop ראשון — מלאי מוגבל.</strong> משלוחים לפי סדר הזמנה.</div>
+  </div>
+
+  <div class="hero-right" data-aos="zoom-in">
+    <div class="product-card">
+      <!-- local image: card.jpg -->
+      <img src="card.jpg" alt="N TAP CARD mockup" id="mainCardImage">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+        <div>
+          <div style="font-weight:800;color:var(--silver)">N TAP CARD</div>
+          <div style="font-size:13px;color:var(--muted)">כרטיס NFC • מעוצב • אישי</div>
+        </div>
+        <div style="background:linear-gradient(90deg,var(--accent),var(--cta));padding:10px 16px;border-radius:12px;color:#051;font-weight:900" id="heroPrice">₪45</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;color:var(--muted);font-size:13px">תומך ב-NFC • טעינה מהירה • מבצעים לחברים</div>
+  </div>
+</section>
+
+<!-- DETAILS -->
+<section id="details" class="section">
+  <div class="card-block" data-aos="fade-up">
+    <h2>למה כדאי לקנות את N TAP CARD?</h2>
+    <p style="color:var(--muted)">
+      N TAP CARD הוא הרבה יותר מכרטיס — זו פלטפורמה שמקצרת את הדרך להחלפת פרטים, מייצרת הזדמנויות שיווקיות ומוודאת שכל מפגש הופך לקשר משומש מחדש. קל להטעין, קל לשתף, קל למדוד.
+    </p>
+
+    <h4 style="color:var(--white)">מה כלול ברכישה?</h4>
+    <ul style="color:var(--muted)">
+      <li><strong>כרטיס פיזי מעוצב</strong> – חומר איכותי וגימור מט/מתכתי.</li>
+      <li><strong>גישה לפורטל ניהול</strong> – עדכון פרופיל, קישורים וסטטיסטיקות.</li>
+      <li><strong>הטבות בזמן ההשקה</strong> – נקודות בונוס ודרופים בלעדיים.</li>
+      <li><strong>תמיכה</strong> – הוראות שימוש ושירות לקוחות.</li>
+    </ul>
+
+    <h4 style="color:var(--white)">איך זה עובד (בקצרה)</h4>
+    <p style="color:var(--muted)">
+      הכרטיס משדר מזהה NFC ייחודי. כשמצמידים את הכרטיס לקורא או לטלפון תומך, המערכת מנווטת לפרופיל דיגיטלי שמכיל קישורים, טלפון, הודעות ואפשרויות תשלום/הטבות.
+    </p>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="section">
+  <div class="card-block" data-aos="fade-right">
+    <h2>למי זה מתאים?</h2>
+    <div class="grid-3" style="margin-top:12px">
+      <div class="benefit" data-aos="zoom-in"><h5>סטודנטים & צעירים</h5><p>נוח, מהיר וללא צורך בכרטיס אשראי.</p></div>
+      <div class="benefit" data-aos="zoom-in"><h5>משפיענים</h5><p>שתף את כל הפרופילים שלך בלחיצה אחת.</p></div>
+      <div class="benefit" data-aos="zoom-in"><h5>עסקים קטנים</h5><p>מכירה מהירה ומעקב אחר מבצעים.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how" class="section">
+  <div class="card-block" data-aos="fade-left">
+    <h2>איך משתמשים / איך מתחברים</h2>
+    <ol style="color:var(--muted)">
+      <li><strong>הפעל NFC</strong> – בדוק בהגדרות המכשיר.</li>
+      <li><strong>מצמידים את הכרטיס</strong> – הקישור לבעיה ייפתח אוטומטית.</li>
+      <li><strong>שומרים או משתפים</strong> – הלקוח יכול לשמור כאיש קשר או לפתוח דפים.</li>
+      <li><strong>ניהול</strong> – גש לפורטל לעדכון תוכן וסטטיסטיקות.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- BENEFITS LONG -->
+<section class="section">
+  <div class="card-block" data-aos="fade-up">
+    <h2>פירוט מעמיק — למה זה משנה</h2>
+    <p style="color:var(--muted)">
+      מעבר לידידותיות — N TAP CARD פותח להשפעה: שיפור רושם בפגישה, ערוץ שיווק ישיר, ניתוח המרות וקמפיינים ועוד. בעתיד ניתן להרחיב לפונקציות קופונים דינמיים והטמעות מסחריות.
+    </p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <h2 style="text-align:center;color:var(--white)">חוות דעת</h2>
+  <div class="test-row" style="margin-top:12px">
+    <div class="test-card" data-aos="fade-right">“הכרטיס חוסך לי זמן בכל אירוע — ממליץ בחום.” — משתמש אנונימי</div>
+    <div class="test-card" data-aos="fade-up">“קיבלתי פניות מיד אחרי השיתוף — עובד כמו קסם.” — משתמש אנונימי</div>
+    <div class="test-card" data-aos="fade-left">“שירות מהיר ועיצוב מושקע — ממליץ.” — משתמש אנונימי</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section">
+  <div class="card-block" data-aos="fade-up">
+    <h2 style="text-align:center;color:var(--white)">צור קשר</h2>
+    <div class="contact-grid" style="margin-top:12px">
+      <form id="contactForm" class="contact-form" action="https://formspree.io/f/xvgvjqpw" method="POST">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input name="name" placeholder="שם מלא" required style="flex:1" />
+          <input name="email" type="email" placeholder="אימייל" required style="flex:1" />
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <input name="phone" placeholder="טלפון" required style="flex:1" />
+          <input name="subject" placeholder="נושא (אופציונלי)" style="flex:1" />
+        </div>
+        <textarea name="message" placeholder="הודעה (אופציונלי)" rows="4" style="width:100%;margin-top:10px"></textarea>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:10px">
+          <button class="btn-main" type="submit">שלח</button>
+          <div id="contactStatus" style="color:var(--muted)"></div>
+        </div>
+      </form>
+
+      <div style="flex:1;min-width:260px">
+        <div class="card-block">
+          <h5 style="color:var(--white);margin-bottom:8px">מידע מהיר</h5>
+          <p style="color:var(--muted)">מייל: <a href="mailto:noamcohen964@gmail.com">noamcohen964@gmail.com</a><br>וואטסאפ: <a href="tel:+972528223213">+972 52-822-3213</a></p>
+          <p style="color:var(--muted)">שעות מענה: א׳–ה׳ 09:00–18:00</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PURCHASE -->
+<section id="purchase" class="section">
+  <h2 style="text-align:center;color:var(--white)">סיום הזמנה</h2>
+
+  <div class="purchase-wrap" data-aos="fade-up">
+    <div class="purchase-left">
+      <label style="color:var(--muted);font-weight:700">בחר כמות כרטיסים</label>
+      <select id="cardSelect" class="select" aria-label="בחר כמות">
+        <option value="1" data-price="45">1 כרטיס — ₪45</option>
+        <option value="2" data-price="90">2 כרטיסים — ₪90</option>
+        <option value="3" data-price="135">3 כרטיסים — ₪135</option>
+      </select>
+
+      <div style="margin-top:14px">
+        <label style="color:var(--muted);font-weight:700">כתובת למשלוח (אופציונלי)</label>
+        <input id="addr" class="addr" placeholder="רחוב, עיר, מדינה (אופציונלי)">
+      </div>
+
+      <div style="margin-top:12px;color:var(--muted);font-size:14px">
+        לאחר התשלום ניצור איתך קשר לאישור פרטי משלוח והטבות. ניתן לבקש חשבונית דרך טופס יצירת קשר.
+      </div>
+    </div>
+
+    <div class="purchase-right">
+      <img src="card.jpg" alt="N TAP CARD" style="width:100%;border-radius:10px;margin-bottom:12px;">
+      <div style="text-align:center">
+        <div style="font-weight:800;color:var(--silver)">N TAP CARD — Order</div>
+        <div style="color:var(--muted);font-size:13px;margin-bottom:8px">כרטיס NFC מעוצב • משלוח ומעקב</div>
+
+        <div class="total-line" style="margin-top:8px">
+          <div class="label">סה״כ לתשלום</div>
+          <div class="value" id="totalPrice">₪45.00</div>
+        </div>
+
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
+          <button id="payBtn" class="btn-main" style="font-size:16px;padding:12px 16px">💳 פתח תשלום ב-PayPal</button>
+
+          <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-top:6px">
+            <img src="https://www.paypalobjects.com/webstatic/mktg/Logo/pp-logo-100px.png" alt="paypal" style="height:30px;filter:grayscale(1);opacity:.95">
+            <small style="color:var(--muted)">PayPal תומך בכרטיסי אשראי</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div>© 2025 N TAP CARD — כל הזכויות שמורות</div>
+  <div style="margin-top:6px;color:var(--muted)">Email: <a href="mailto:noamcohen964@gmail.com">noamcohen964@gmail.com</a> • WhatsApp: <a href="tel:+972528223213">+972528223213</a></div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<script>
+// init AOS
+AOS.init({duration:700, once:true});
+
+// Contact form (Formspree)
+const contactForm = document.getElementById('contactForm');
+const contactStatus = document.getElementById('contactStatus');
+if (contactForm) {
+  contactForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    contactStatus.textContent = 'שולח...';
+    fetch(contactForm.action, {
+      method:'POST',
+      body: new FormData(contactForm),
+      headers: {'Accept':'application/json'}
+    }).then(res=>{
+      if(res.ok){ contactStatus.textContent='נשלח! נחזור אליך בקרוב.'; contactForm.reset(); }
+      else { contactStatus.textContent='אירעה שגיאה, נסה שנית.'; }
+      setTimeout(()=>contactStatus.textContent='',4000);
+    }).catch(()=>{ contactStatus.textContent='שגיאת רשת'; setTimeout(()=>contactStatus.textContent='',4000); });
+  });
+}
+
+// Price logic + PayPal open
+const cardSelect = document.getElementById('cardSelect');
+const totalPriceEl = document.getElementById('totalPrice');
+const heroPrice = document.getElementById('heroPrice');
+const payBtn = document.getElementById('payBtn');
+
+function updateTotal(){
+  const opt = cardSelect.options[cardSelect.selectedIndex];
+  const price = Number(opt.dataset.price);
+  totalPriceEl.textContent = '₪' + price.toFixed(2);
+  if(heroPrice) heroPrice.textContent = '₪' + Math.round(price);
+}
+updateTotal();
+cardSelect.addEventListener('change', updateTotal);
+
+// PayPal link (opens new tab) — using ILS currency
+payBtn.addEventListener('click', function(){
+  const opt = cardSelect.options[cardSelect.selectedIndex];
+  const price = Number(opt.dataset.price).toFixed(2);
+  const business = encodeURIComponent('noamcohen964@gmail.com');
+  const item_name = encodeURIComponent('N TAP CARD - Order');
+  const amount = encodeURIComponent(price);
+  const url = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${business}&item_name=${item_name}&amount=${amount}&currency_code=ILS`;
+  window.open(url, '_blank');
+});
+
+// GSAP micro animations
+try {
+  gsap.from(".hero-left h1",{y:-24,opacity:0,duration:.9,ease:"power2.out"});
+  gsap.from(".product-card img", {scale:0.98,opacity:0,duration:1,delay:.2});
+  gsap.utils.toArray('.benefit').forEach((el,i)=> gsap.from(el,{y:20,opacity:0,duration:.6,delay:0.08*i}));
+} catch(e){/* ignore if GSAP not available */}
+
+// small hover animation for benefits
+document.querySelectorAll('.benefit').forEach(el=>{
+  el.addEventListener('mouseenter', ()=>el.style.transform='translateY(-6px)');
+  el.addEventListener('mouseleave', ()=>el.style.transform='translateY(0)');
+});
+</script>
+</body>
+</html>
